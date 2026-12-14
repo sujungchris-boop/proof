@@ -1344,14 +1344,13 @@ window.addEventListener('scroll',()=>{
 },{passive:true});
 
 /* ── Lead → Airtable pipeline (fire-and-forget; never affects the user-facing flow) ── */
-const PROOF_LEAD_WEBHOOK='https://hooks.airtable.com/workflows/v1/genericWebhook/appPVA8lfcqHGOzrH/wflfHVI3LmnrMOcko/wtrwMblLXExzt7uNj';
 function sendLeadToAirtable(d){
   try{
     let t={};
     try{t=JSON.parse(localStorage.getItem(ATTR_FK)||sessionStorage.getItem(ATTR_SK)||'{}')||{};}catch(_){}
     let refHost='';
     try{refHost=t.referrer?new URL(t.referrer).hostname:'';}catch(_){}
-    fetch(PROOF_LEAD_WEBHOOK,{
+    fetch('/api/lead',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
