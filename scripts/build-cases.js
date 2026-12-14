@@ -29,11 +29,12 @@ function imgUrl(ref, w) {
 }
 
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">`;
-const GTM_HEAD = `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WQP2RKFR');</script>`;
+const GTM_HEAD = `<script src="/consent.js"></script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WQP2RKFR');</script>`;
 const GTM_BODY = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQP2RKFR" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`;
 const FAVICON = `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23181818'/%3E%3Cpath fill='%23D6FF3F' d='M8 22V10h3.2l4.8 7.6V10H19v12h-3.1l-4.9-7.8V22H8z'/%3E%3C/svg%3E">`;
 const NAV = `<nav class="nav" aria-label="PROOF"><a href="/" class="logo">PROOF</a><div class="nav-r"><a href="/#expertise" class="nav-link-hide">Expertise</a><a href="/work/" class="is-current">Work</a><a href="/blog/" class="nav-link-hide">Insights</a><a href="/#contact" class="nav-cta">Start a Project</a></div></nav>`;
-const FOOTER = `<footer class="ft"><div><span class="ft-logo">PROOF</span><span class="ft-sub">Web3 Event Agency · by Chris &amp; Partners · Seoul</span></div><div class="ft-links"><a href="/#expertise">Expertise</a><a href="/work/">Work</a><a href="/blog/">Insights</a><a href="/#contact">Contact</a><a href="https://chrisandpartners.co" target="_blank" rel="noopener noreferrer">C&amp;P ↗</a></div></footer>`;
+const FOOTER = `<footer class="ft"><div><span class="ft-logo">PROOF</span><span class="ft-sub">Web3 Event Agency · by Chris &amp; Partners · Seoul</span></div><div class="ft-links"><a href="/#expertise">Expertise</a><a href="/work/">Work</a><a href="/blog/">Insights</a><a href="/#contact">Contact</a><a href="/privacy/">Privacy</a><a href="#" data-cookie-settings>Cookie settings</a><a href="https://chrisandpartners.co" target="_blank" rel="noopener noreferrer">C&amp;P ↗</a></div></footer>`;
 
 const tagFor = (c) => SCOPE[c.scope] || "Web3 Event";
 const metaLine = (c) => [c.host, c.location].filter(Boolean).join("  ·  ");
@@ -159,6 +160,7 @@ function sitemap(cases) {
     { loc: "/", lm: today, cf: "weekly", pr: "1.0" },
     { loc: "/work/", lm: today, cf: "weekly", pr: "0.9" },
     { loc: "/blog/", lm: "2026-06-15", cf: "weekly", pr: "0.7" },
+    { loc: "/privacy/", lm: "2026-12-15", cf: "yearly", pr: "0.3" },
     { loc: "/blog/korea-web3-market-entry.html", lm: "2026-06-14", cf: "monthly", pr: "0.8" },
     { loc: "/blog/kbw-side-event-guide.html", lm: "2026-06-15", cf: "monthly", pr: "0.8" },
     { loc: "/blog/token2049-side-event-checklist.html", lm: "2026-06-15", cf: "monthly", pr: "0.8" },

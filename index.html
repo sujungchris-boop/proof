@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/consent.js"></script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -1180,7 +1181,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="form-status" id="formErr" role="alert"></p>
     <p class="form-status" id="formOk" role="status" aria-live="polite"></p>
     <button type="submit" class="form-btn" id="formBtn">Submit Inquiry →</button>
-    <p class="form-note">Sent over HTTPS. We typically reply within 1–2 business days. Prefer your own mail app? <a href="mailto:proofevent@gmail.com">Email us directly</a>.</p>
+    <p class="form-note">Sent over HTTPS. We typically reply within 1–2 business days. Prefer your own mail app? <a href="mailto:proofevent@gmail.com">Email us directly</a>. By submitting, you agree to our <a href="/privacy/">Privacy Policy</a>.</p>
     </form>
   </div>
 </div>
@@ -1204,6 +1205,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="#about">About</a>
     <a href="/blog/">Insights</a>
     <a href="#contact">Contact</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="#" data-cookie-settings>Cookie settings</a>
     <a href="https://chrisandpartners.co" target="_blank" rel="noopener noreferrer">C&P ↗</a>
   </div>
 </footer>
@@ -1232,6 +1235,7 @@ function captureVisitAttribution(){
       utm_campaign:p.get('utm_campaign')||'',
       utm_term:p.get('utm_term')||'',
       utm_content:p.get('utm_content')||'',
+      gclid:p.get('gclid')||'',
       ts:new Date().toISOString()
     };
     sessionStorage.setItem(ATTR_SK,JSON.stringify(snap));
@@ -1339,6 +1343,31 @@ window.addEventListener('scroll',()=>{
   nav.classList.toggle('is-scrolled',y);
 },{passive:true});
 
+/* ── Lead → Airtable pipeline (fire-and-forget; never affects the user-facing flow) ── */
+const PROOF_LEAD_WEBHOOK='https://hooks.airtable.com/workflows/v1/genericWebhook/appPVA8lfcqHGOzrH/wflfHVI3LmnrMOcko/wtrwMblLXExzt7uNj';
+function sendLeadToAirtable(d){
+  try{
+    let t={};
+    try{t=JSON.parse(localStorage.getItem(ATTR_FK)||sessionStorage.getItem(ATTR_SK)||'{}')||{};}catch(_){}
+    let refHost='';
+    try{refHost=t.referrer?new URL(t.referrer).hostname:'';}catch(_){}
+    fetch(PROOF_LEAD_WEBHOOK,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        project:d.project,contact:d.contact,email:d.email,
+        event_type:d.type,timeline:d.timeline,brief:d.brief,
+        source_page:t.landing||location.pathname,
+        referrer:refHost,
+        utm_source:t.utm_source||'',utm_medium:t.utm_medium||'',utm_campaign:t.utm_campaign||'',
+        gclid:t.gclid||'',
+        received_at:new Date().toISOString()
+      }),
+      keepalive:true
+    }).catch(()=>{});
+  }catch(_){}
+}
+
 /* ── INQUIRY FORM → Web3Forms (HTTPS); set data-web3forms-key on #inquiryForm ── */
 const form=document.getElementById('inquiryForm');
 const formErr=document.getElementById('formErr');
@@ -1427,6 +1456,7 @@ form?.addEventListener('submit',async ev=>{
     });
     const data=await res.json().catch(()=>({}));
     if(res.ok&&data.success){
+      sendLeadToAirtable({project,contact,email,type,timeline,brief});
       if(formOk){
         formOk.textContent='Thank you — we received your inquiry. We will get back to you soon, usually within 1–2 business days.';
         window.dataLayer=window.dataLayer||[];
